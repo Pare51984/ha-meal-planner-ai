@@ -131,6 +131,19 @@ def _norm_title(title: str | None) -> str:
     return re.sub(r"\s*\(tm\)$", "", text)
 
 
+_VEGGIE_WORDS = re.compile(r"vegetar|vegan|veggie|fleischlos", re.IGNORECASE)
+
+
+_FILLER_WORDS = {"etwas", "was", "bitte", "nur", "alles", "mal", "mehr", "gericht", "gerichte", "essen",
+                 "küche", "rezepte", "rezept", "diese", "woche", "heute", "und", "oder", "auch"}
+
+
+def _diet_only_wish(text: str) -> bool:
+    """Wunsch ist nur eine Richtung wie „Vegetarisch“ oder „was Veganes“, kein bestimmtes Gericht."""
+    words = [w for w in re.findall(r"\w+", text.lower()) if w not in _FILLER_WORDS]
+    return bool(words) and all(_VEGGIE_WORDS.match(w) for w in words)
+
+
 def _wish_matches(text: str, values: tuple[str | None, ...]) -> bool:
     """Wunschtext (normalisiert) passt zu Wunsch, Titel oder Link eines Gerichts? Auch als Teilwort."""
     def within(part: str, whole: str) -> bool:
@@ -236,8 +249,10 @@ class WeekPlanner:
         self._failures: dict[str, int] = {}
         self._in_tick = False
         self._budget = SEARCH_BUDGET
+        self._all_veggie = False  # „Mehr Vorschläge“ mit Wunsch „vegetarisch“: alle neuen fleischlos
         self._run_rejected: list[str] = []  # in diesem Lauf abgelehnte Titel, im Folge-Prompt zuerst genannt
         self._wish_hosts: set[str] = set()
+        self._veggie_wishes: set[str] = set()  # Wünsche mit „vegetarisch“ o. Ä.: Gericht muss fleischlos sein
 
     # ----------------------------------------------------------- Zugriff ---
     @property
@@ -780,8 +795,7 @@ class WeekPlanner:
             if not same_dish(title, str(recipe["title"])):
                 # Hauptzutat fehlt: „Kürbis-Curry“ darf nicht zu „Hähnchen-Curry“ werden
                 return None, f"Suchtreffer '{recipe['title']}' ist ein anderes Gericht als '{title}'"
-            veggie_meant = bool(prop.get("meatless")) or any(
-                m in title.lower() for m in ("vegetar", "vegan", "veggie"))
+            veggie_meant = bool(prop.get("meatless")) or bool(_VEGGIE_WORDS.search(title))
             if veggie_meant and classify_diet(recipe, self.settings[CONF_KCAL_MAX])[DIET_VEGETARIAN] is False:
                 return None, f"Suchtreffer '{recipe['title']}' ist nicht fleischlos, gesucht war '{title}'"
             real = _short(str(recipe["title"]), 56)
@@ -812,6 +826,10 @@ class WeekPlanner:
             if diet[DIET_VEGETARIAN] is not None:
                 dish["meatless"] = diet[DIET_VEGETARIAN]
         if wish:
+            if dish["meatless"] is not True and any(
+                    _wish_matches(t, (wish, title)) for t in self._veggie_wishes):
+                # „vegetarisch“ im Wunsch ist eine Vorgabe: Fisch oder Fleisch erfüllt ihn nicht
+                return None, f"'{title}' ist nicht fleischlos, gewünscht war vegetarisch"
             return dish, None
         if self._recently_cooked(recipe, title, today):
             return None, f"'{title}' gab es in den letzten 4 Wochen"
@@ -1056,6 +1074,8 @@ class WeekPlanner:
         settings = self.settings
         wishes = await self._wishes()
         self._wish_texts = {_norm_title(w["text"]) for w in wishes}
+        self._veggie_wishes = {_norm_title(w["text"]) for w in wishes
+                               if _VEGGIE_WORDS.search(f"{w['text']} {w.get('note') or ''}")}
         self._wish_hosts = {(urlparse(u).hostname or "").removeprefix("www.")
                             for w in wishes for u in re.findall(r"https?://\S+", f"{w['text']} {w['note']}")}
         self._labels = {r["label"] for r in settings[CONF_CAL_RULES]}
@@ -1091,6 +1111,13 @@ class WeekPlanner:
         """Vorschläge prüfen (Link, Suche, Regeln) und passende an dishes anhängen."""
         today = dt_util.now().date()
         added: list[dict[str, Any]] = []
+
+        def for_wish(prop: Any) -> bool:
+            return isinstance(prop, dict) and bool(prop.get("wish")) and self._is_open_wish(
+                str(prop.get("wish")), str(prop.get("title") or ""))
+
+        # Wunschgerichte zuerst prüfen, damit sie nicht hinter vollen Plätzen leer ausgehen
+        proposals = sorted(proposals, key=lambda p: not for_wish(p))
         for prop in proposals:
             if len(dishes) >= total:
                 break
@@ -1113,6 +1140,8 @@ class WeekPlanner:
             except Exception as err:  # noqa: BLE001 - ein kaputter Vorschlag darf den Lauf nicht abbrechen
                 _LOGGER.warning("Vorschlag nicht prüfbar: %s", err, exc_info=True)
                 dish, reason = None, f"'{_short(str(prop.get('title') or '?'))}': ungültige Daten"
+            if not reason and self._all_veggie and dish["meatless"] is not True:
+                reason = f"'{dish['title']}' ist nicht fleischlos, gewünscht war vegetarisch"
             if not reason:
                 reason = self._slot_conflict(dish, dishes, total, quota)
             if reason:
@@ -1218,6 +1247,7 @@ class WeekPlanner:
         # Liefert die KI keine Links, braucht jedes Gericht eine eigene Suche (Live-Test: 7 statt 10 Gerichte)
         self._budget = max(SEARCH_BUDGET, SEARCH_PER_DISH * int(self._frozen[CONF_RECIPES_PER_WEEK]))
         self._run_rejected = []
+        self._all_veggie = False
         try:
             return await job
         finally:
@@ -1256,14 +1286,42 @@ class WeekPlanner:
         def unmet() -> bool:
             return quota and bool(self._week_deficits(dishes))
 
+        spare: list[dict[str, Any]] = []  # für einen Wunsch freigemacht; kommt zurück, wenn er nicht kam
+        protected = list(dishes)  # schon Gewähltes oder Vorhandenes wird nie für einen Wunsch verdrängt
+
+        def open_wishes() -> list[dict[str, Any]]:
+            # „Vegetarisch“ gilt in diesem Lauf schon für jedes neue Gericht, dafür nicht extra nachfragen
+            return [w for w in self._open_wishes(ctx.get("wishes") or [], dishes)
+                    if not (self._all_veggie and _diet_only_wish(w["text"]))]
+
+        def make_room_for_wishes() -> list[str]:
+            """Plan voll, Wunsch offen: einen neuen Nicht-Wunsch-Vorschlag freimachen und gezielt nachfragen."""
+            missing = open_wishes()
+            if not missing or not drop:
+                return []
+            for dish in reversed(list(dishes)):
+                if dish not in protected and not dish["wish"]:
+                    dishes.remove(dish)
+                    spare.append(dish)
+                    excluded.add(_norm_title(dish["title"]))
+                    break
+            else:
+                return []
+            return ["Diese Wünsche fehlen noch und haben Vorrang: "
+                    + "; ".join(w["text"] for w in missing)]
+
         rejected: list[str] = []
         feedback: list[str] = []
         rounds = 0
         for rounds in range(1, MAX_PLAN_ROUNDS + 1):
             if len(dishes) >= total:
-                if not unmet() or not drop:
+                wish_feedback = make_room_for_wishes() if rounds < MAX_PLAN_ROUNDS else []
+                if wish_feedback:
+                    feedback.extend(wish_feedback)
+                elif not unmet() or not drop:
                     break
-                feedback.extend(self._drop_unfit(dishes, excluded))
+                else:
+                    feedback.extend(self._drop_unfit(dishes, excluded))
                 if len(dishes) >= total or rounds == MAX_PLAN_ROUNDS:
                     break
             need = total - len(dishes)
@@ -1282,8 +1340,13 @@ class WeekPlanner:
             proposals = answer.get("dishes", []) if isinstance(answer, dict) else []
             feedback = []
             await self._accept(proposals, dishes, excluded, rejected, total, quota)
-            if len(dishes) >= total and (not unmet() or not drop):
+            if len(dishes) >= total and (not unmet() or not drop) and not (drop and open_wishes()):
                 break
+        for dish in reversed(spare):
+            if len(dishes) >= total:
+                break
+            if _norm_title(dish["title"]) not in {_norm_title(d["title"]) for d in dishes}:
+                dishes.append(dish)
         return rejected, rounds
 
     # ------------------------------------------------ neu planen und tauschen ---
@@ -1321,6 +1384,12 @@ class WeekPlanner:
         if key == "next":
             excluded |= {_norm_title(d["title"]) for d in (self.boards.get("current") or {}).get("dishes", [])}
         dishes = list(before)
+        veggie = [w["text"] for w in ctx["wishes"] if _diet_only_wish(w["text"])]
+        if veggie:
+            # „Vegetarisch“ als Wunsch gilt bei „Mehr Vorschläge“ für alle neuen Gerichte dieses Laufs
+            self._all_veggie = True
+            notes = " ".join(x for x in (notes, f"Alle neuen Vorschläge müssen fleischlos sein, auch ohne Fisch "
+                                         f"(Wunsch: {veggie[0]}).") if x)
         rejected, _ = await self._fill(meta, ctx, dishes, excluded, len(before) + count, notes, quota=False)
         new = [d for d in dishes if d not in before][:count]
         nr = max((d["nr"] for d in before), default=0)
@@ -1333,6 +1402,14 @@ class WeekPlanner:
         board["excluded"] = sorted(excluded)[-80:]
         # Wünsche, die während der Auswahl eingetragen und jetzt eingeplant wurden, abhaken
         await self._check_off_wishes(ctx["wishes"], new)
+        if veggie and new:  # alle neuen sind fleischlos: der Richtungswunsch ist erfüllt
+            for wish in (w for w in ctx["wishes"] if _diet_only_wish(w["text"])):
+                try:
+                    await self.hass.services.async_call(
+                        "todo", "remove_item", {"entity_id": self.wishes_entity(), "item": wish["uid"]},
+                        blocking=True)
+                except HomeAssistantError as err:  # schon abgehakt
+                    _LOGGER.debug("Wunsch nicht entfernt: %s", err)
         if key == "next":
             board["deficits"] = [label for label, *_ in self._week_deficits(board["dishes"])]
         self._changed()

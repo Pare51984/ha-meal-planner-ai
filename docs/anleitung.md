@@ -68,14 +68,14 @@ Die Karte hat bis zu drei Reiter. „Essensplan“ und „Geschmacksprofil“ se
 | Sterne, „+ Notiz“ | Bewertung und Notiz. Beides fließt in künftige Vorschläge ein. |
 
 ### Weitere Knöpfe
-* **Mehr Vorschläge:** holt fünf weitere Gerichte. Vor dem Auswahlschluss kommen sie zu den Vorschlägen, während der Woche unter „Zur Auswahl für diese Woche“. Offene Essenswünsche werden dabei berücksichtigt und danach abgehakt: Während der Auswahl stehen die Wünsche deshalb direkt unter den Vorschlägen, Wunsch eintragen und gleich „Mehr Vorschläge“ drücken.
+* **Mehr Vorschläge:** holt fünf weitere Gerichte. Vor dem Auswahlschluss kommen sie zu den Vorschlägen, während der Woche unter „Zur Auswahl für diese Woche“. Offene Essenswünsche kommen dabei garantiert zuerst dran (fehlt einer, fragt der Planer die KI gezielt nach und macht dafür einen der neuen Plätze frei; Gewähltes bleibt immer) und werden danach abgehakt. Steht als Wunsch nur eine Richtung wie „Vegetarisch“, sind alle neuen Gerichte dieses Laufs fleischlos, Fisch eingeschlossen: Während der Auswahl stehen die Wünsche deshalb direkt unter den Vorschlägen, Wunsch eintragen und gleich „Mehr Vorschläge“ drücken.
 * **Übrige Vorschläge entfernen:** räumt alle nicht gewählten Gerichte unter „Zur Auswahl“ auf einmal weg (zweimal tippen).
 * **🛒 „… jetzt einkaufen“:** erscheint bei Einkäufen mit festem Termin, solange der Termin noch nicht erreicht ist. Setzt die Zutaten sofort auf die Liste, wenn ihr früher einkaufen geht (zweimal tippen).
 * **Jetzt Vorschläge planen:** plant die kommende Woche sofort statt zum eingestellten Termin (zweimal tippen).
 
 ### Essenswünsche
 Ein Wunsch kann ein Gericht („Lasagne“), eine Zutat („was mit Kürbis“) oder ein Rezeptlink sein. Bei der nächsten Planung
-versucht die KI, ihn einzubauen. Erfüllte Wünsche verschwinden von der Liste, offene bleiben für die nächste Woche stehen.
+versucht die KI, ihn einzubauen. Steht „vegetarisch“ oder „vegan“ im Wunsch, prüft der Planer am Rezept nach, dass das Gericht wirklich fleischlos ist (Fisch zählt nicht als fleischlos). Erfüllte Wünsche verschwinden von der Liste, offene bleiben für die nächste Woche stehen.
 **Eigenes Rezept** heißt: ein Gericht ohne Rezept aus dem Netz (z. B. Omas Gulasch). Die Zutaten tragt ihr dann selbst ein.
 
 ## 4. Einkaufsliste

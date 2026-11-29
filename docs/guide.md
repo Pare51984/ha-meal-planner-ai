@@ -68,13 +68,13 @@ The card has up to three tabs. "Meal plan" and "Taste profile" are visible to ev
 | Stars, "+ Note" | Rating and note. Both feed into future suggestions. |
 
 ### More buttons
-* **More suggestions:** adds five more dishes. Before the deadline they join the suggestions, during the week they appear under "To choose for this week". Open meal wishes are taken into account and ticked off afterwards: during the selection the wishes sit right below the suggestions, so add a wish and press "More suggestions" right away.
+* **More suggestions:** adds five more dishes. Before the deadline they join the suggestions, during the week they appear under "To choose for this week". Open meal wishes are guaranteed to come first (if one is missing, the planner asks the AI again specifically and frees one of the new slots for it; picked dishes always stay) and are ticked off afterwards. A wish that is only a direction like "Vegetarian" makes all new dishes of that run meatless, fish included: during the selection the wishes sit right below the suggestions, so add a wish and press "More suggestions" right away.
 * **Remove remaining suggestions:** clears all unpicked dishes under "To choose" at once (tap twice).
 * **🛒 "Shop … now":** shown for fixed-time trips until their time is reached. Puts the ingredients on the list right away when you go shopping earlier (tap twice).
 * **Plan suggestions now:** plans the coming week right away instead of at the scheduled time (tap twice).
 
 ### Meal wishes
-A wish can be a dish ("lasagne"), an ingredient ("something with pumpkin") or a recipe link. The AI tries to include it
+A wish can be a dish ("lasagne"), an ingredient ("something with pumpkin") or a recipe link. If it says vegetarian or vegan, the planner checks the recipe really is meatless (fish does not count). The AI tries to include it
 in the next planning. Fulfilled wishes disappear from the list, open ones stay for the next week. **Own recipe** means a
 dish without a recipe from the web (e.g. grandma's goulash); you add its ingredients yourself.
 

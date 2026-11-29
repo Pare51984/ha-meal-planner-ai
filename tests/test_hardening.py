@@ -510,3 +510,88 @@ async def test_more_takes_wish_and_checks_it_off(hass: HomeAssistant, freezer):
     items = await hass.services.async_call("todo", "get_items", {"entity_id": wishes}, blocking=True,
                                            return_response=True)
     assert items[wishes]["items"] == []
+
+
+URL5 = "https://www.chefkoch.de/rezepte/5/Ofenkartoffeln.html"
+
+
+async def _more_with_wish(hass, freezer, wish, answers):
+    """Zwei Gerichte auf der Tafel, ein Wunsch, dann „Mehr Vorschläge“ (1) mit festen KI-Antworten."""
+    from .test_integration import PAGES
+    from .test_workflow import URL3
+
+    PAGES[URL5] = page("Ofenkartoffeln mit Quark", ["1 kg Kartoffeln", "500 g Quark"], 450, URL5)
+    freezer.move_to("2026-11-13 18:30:00+01:00")
+    entry = await _external(hass)
+    _ai_setup(hass, entry)
+    await hass.async_block_till_done()
+    planner = entry.runtime_data.planner
+    wishes = planner.wishes_entity()
+    prompts: list[str] = []
+    with patch(f"{SVC}.fetch_html", side_effect=fake_fetch2):
+        await call(hass, "submit_proposals", {"dishes": [{"title": "Linsencurry", "url": URL2},
+                                                         {"title": "Gemüsepfanne", "url": URL3}], "final": True})
+        await hass.services.async_call("todo", "add_item", {"entity_id": wishes, "item": wish}, blocking=True)
+
+        async def ai(prompt):
+            prompts.append(prompt)
+            return {"dishes": answers[min(len(prompts), len(answers)) - 1]}
+
+        with patch.object(planner, "_ask_proposals", side_effect=ai):
+            await call(hass, "more_proposals", {"count": 1})
+    items = await hass.services.async_call("todo", "get_items", {"entity_id": wishes}, blocking=True,
+                                           return_response=True)
+    return planner.boards["next"]["dishes"], prompts, [i["summary"] for i in items[wishes]["items"]]
+
+
+async def test_more_wish_wins_over_earlier_proposal(hass: HomeAssistant, freezer):
+    """Wunsch steht in der KI-Antwort hinten: er wird trotzdem zuerst genommen."""
+    from .test_integration import URL1
+
+    dishes, prompts, left = await _more_with_wish(hass, freezer, "Nudeln mit Spinat", [[
+        {"title": "Ofenkartoffeln mit Quark", "url": URL5},
+        {"title": "Nudeln mit Spinat", "url": URL1, "wish": "Nudeln mit Spinat"}]])
+    assert [d["title"] for d in dishes[:2]] == ["Linsencurry", "Gemüsepfanne"]
+    assert len(dishes) == 3 and dishes[-1]["wish"] and dishes[-1]["title"].startswith("Nudeln")
+    assert len(prompts) == 1 and left == []
+
+
+async def test_more_asks_again_until_wish_comes(hass: HomeAssistant, freezer):
+    """Erste Antwort ohne Wunsch: neuer Vorschlag wird freigemacht, KI gezielt nach dem Wunsch gefragt."""
+    from .test_integration import URL1
+
+    dishes, prompts, left = await _more_with_wish(hass, freezer, "Nudeln mit Spinat", [
+        [{"title": "Ofenkartoffeln mit Quark", "url": URL5}],
+        [{"title": "Nudeln mit Spinat", "url": URL1, "wish": "Nudeln mit Spinat"}]])
+    titles = [d["title"] for d in dishes]
+    assert titles[:2] == ["Linsencurry", "Gemüsepfanne"] and len(titles) == 3
+    assert titles[-1].startswith("Nudeln") and "Ofenkartoffeln mit Quark" not in titles
+    assert len(prompts) == 2 and "Vorrang" in prompts[1] and "Nudeln mit Spinat" in prompts[1]
+    assert left == []
+
+
+async def test_veggie_wish_rejects_meat_and_stays_open(hass: HomeAssistant, freezer):
+    """„vegetarisch“ im Wunsch: ein Fleischgericht erfüllt ihn nicht, der Wunsch bleibt stehen."""
+    from .test_workflow import URL4
+
+    dishes, prompts, left = await _more_with_wish(hass, freezer, "Vegetarische Lasagne", [[
+        {"title": "Schmorbraten", "url": URL4, "wish": "Vegetarische Lasagne"},
+        {"title": "Ofenkartoffeln mit Quark", "url": URL5}]])
+    titles = [d["title"] for d in dishes]
+    assert "Schmorbraten" not in titles
+    assert titles == ["Linsencurry", "Gemüsepfanne", "Ofenkartoffeln mit Quark"]  # Platz kommt zurück
+    assert left == ["Vegetarische Lasagne"]
+    assert len(prompts) <= 4
+
+
+async def test_more_with_veggie_wish_only_brings_meatless(hass: HomeAssistant, freezer):
+    """Wunsch „Vegetarisch“ + „Mehr Vorschläge“: alle neuen Gerichte fleischlos, Fisch/Fleisch fliegt raus."""
+    from .test_integration import URL1
+
+    dishes, prompts, left = await _more_with_wish(hass, freezer, "Vegetarisch", [[
+        {"title": "Nudeln mit Spinat-Hackfleisch-Soße", "url": URL1},
+        {"title": "Ofenkartoffeln mit Quark", "url": URL5}]])
+    titles = [d["title"] for d in dishes]
+    assert titles == ["Linsencurry", "Gemüsepfanne", "Ofenkartoffeln mit Quark"]
+    assert "fleischlos" in prompts[0] and len(prompts) == 1
+    assert left == []
