@@ -131,11 +131,13 @@ def _norm_title(title: str | None) -> str:
     return re.sub(r"\s*\(tm\)$", "", text)
 
 
-_VEGGIE_WORDS = re.compile(r"vegetar|vegan|veggie|fleischlos", re.IGNORECASE)
+_VEGGIE_WORDS = re.compile(r"vegetar|végétar|vegan|végan|veggie|végé|fleischlos|meatless", re.IGNORECASE)
 
 
 _FILLER_WORDS = {"etwas", "was", "bitte", "nur", "alles", "mal", "mehr", "gericht", "gerichte", "essen",
-                 "küche", "rezepte", "rezept", "diese", "woche", "heute", "und", "oder", "auch"}
+                 "küche", "rezepte", "rezept", "diese", "woche", "heute", "und", "oder", "auch",
+                 "something", "food", "dishes", "please", "only", "algo", "comida", "platos", "pratos",
+                 "quelque", "chose", "plats", "cuisine"}
 
 
 def _diet_only_wish(text: str) -> bool:
