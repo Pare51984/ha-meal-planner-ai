@@ -260,7 +260,8 @@
           "deadline_weekday": "Clôture : jour",
           "deadline_time": "Clôture : heure",
           "notify": "Notifications push à",
-          "dashboard_path": "Chemin du tableau de bord ouvert par la notification (p. ex. /essensplaner)"
+          "dashboard_path": "Chemin du tableau de bord ouvert par la notification (p. ex. /essensplaner)",
+          "carry_over": "Reporter automatiquement ce qui n'a pas été cuisiné"
         },
         "data_description": {
           "plan_weekday": "Ce jour-là, l'IA crée automatiquement les propositions de la semaine suivante.",
@@ -268,7 +269,8 @@
           "deadline_weekday": "On choisit les plats jusqu'à ce jour. La nouvelle semaine de repas commence ici.",
           "deadline_time": "Heure de clôture du choix. Ensuite, seuls les plats choisis restent.",
           "notify": "Qui reçoit une notification pour les nouvelles propositions, les courses libérées ou les erreurs ? Vide = aucune notification.",
-          "dashboard_path": "Page ouverte par la notification, p. ex. /essensplaner. Vide = la notification ouvre seulement l'app."
+          "dashboard_path": "Page ouverte par la notification, p. ex. /essensplaner. Vide = la notification ouvre seulement l'app.",
+          "carry_over": "Désactivé : seuls les plats où vous touchez « Semaine prochaine » sont reportés à la clôture. Activé : tous les plats choisis non cuisinés sont reportés. Ce qui est déjà acheté ne revient pas sur la liste."
         }
       },
       "rules": {
@@ -791,7 +793,7 @@
     },
     "set_ingredients_ready": {
       "name": "Ingrédients à la maison",
-      "description": "Les ingrédients ne sont pas ajoutés ; reporté s'il n'est pas cuisiné.",
+      "description": "Les ingrédients ne sont pas (plus) ajoutés.",
       "fields": {
         "dish_id": {
           "name": "Plat",
@@ -822,6 +824,20 @@
         "note": {
           "name": "Commentaire",
           "description": "Texte libre."
+        }
+      }
+    },
+    "carry_dish": {
+      "name": "Reporter à la semaine prochaine",
+      "description": "Un plat pas encore cuisiné de la semaine en cours passe dans la nouvelle semaine à la clôture, sans ajouter à nouveau ses ingrédients.",
+      "fields": {
+        "dish_id": {
+          "name": "Plat",
+          "description": "id de sensor.meal_planner_week (ou son numéro)."
+        },
+        "carry": {
+          "name": "Reporter",
+          "description": "Désactivé = ne pas reporter, même si le report automatique est activé."
         }
       }
     },

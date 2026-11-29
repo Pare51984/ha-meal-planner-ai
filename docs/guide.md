@@ -41,6 +41,12 @@ Example with the defaults: suggestions Friday 18:00, selection deadline Saturday
 **No repeats:** dishes of the running week never come back automatically in the next suggestions, not even when they
 were bought and not cooked yet. If you want one again, add it as a wish.
 
+**Didn't make it? Take it to next week:** every picked dish of the running week that wasn't cooked yet has a
+**"→ Next week"** button. At the selection deadline it moves into the new week on top of your new dishes, with the same
+shopping trip. Ingredients already bought or on the list are not added again. If you cook it before, it simply stays in
+the old week. Want this always? **Configure → Schedule → Carry over uncooked dishes automatically**: then all picked,
+uncooked dishes move on, and the button lets you leave one behind.
+
 **Restart or outage:** the meal planner checks hourly whether something is due and catches up on missed steps (e.g.
 after a restart). If the AI fails, it tries up to three times and reports the error once by push.
 

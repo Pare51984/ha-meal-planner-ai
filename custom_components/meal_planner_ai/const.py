@@ -73,6 +73,7 @@ CONF_PLAN_DAY = "plan_weekday"
 CONF_PLAN_TIME = "plan_time"
 CONF_DEADLINE_DAY = "deadline_weekday"
 CONF_DEADLINE_TIME = "deadline_time"
+CONF_CARRY_OVER = "carry_over"  # nicht Gekochtes am Wochenende automatisch in die neue Woche
 
 DEFAULTS = {
     CONF_PORTIONS: 3,
@@ -91,6 +92,7 @@ DEFAULTS = {
     CONF_PLAN_TIME: "18:00",
     CONF_DEADLINE_DAY: 5,
     CONF_DEADLINE_TIME: "12:00",
+    CONF_CARRY_OVER: False,
 }
 WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 

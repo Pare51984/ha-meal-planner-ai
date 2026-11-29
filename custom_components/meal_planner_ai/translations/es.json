@@ -260,7 +260,8 @@
           "deadline_weekday": "Cierre: día",
           "deadline_time": "Cierre: hora",
           "notify": "Notificaciones push a",
-          "dashboard_path": "Ruta del panel que abre la notificación (p. ej. /essensplaner)"
+          "dashboard_path": "Ruta del panel que abre la notificación (p. ej. /essensplaner)",
+          "carry_over": "Pasar automáticamente lo no cocinado a la semana nueva"
         },
         "data_description": {
           "plan_weekday": "Este día la IA crea automáticamente las propuestas de la semana siguiente.",
@@ -268,7 +269,8 @@
           "deadline_weekday": "Se eligen platos hasta este día. Aquí empieza la nueva semana de comidas.",
           "deadline_time": "Hora en que se cierra la elección. Después solo quedan los platos elegidos.",
           "notify": "¿Quién recibe un aviso por nuevas propuestas, compras liberadas o errores? Vacío = sin avisos.",
-          "dashboard_path": "Página que abre la notificación, p. ej. /essensplaner. Vacío = la notificación solo abre la app."
+          "dashboard_path": "Página que abre la notificación, p. ej. /essensplaner. Vacío = la notificación solo abre la app.",
+          "carry_over": "Apagado: solo pasan los platos en los que pulséis «Próxima semana». Encendido: pasan todos los platos elegidos que no se cocinaron. Lo ya comprado no vuelve a la lista."
         }
       },
       "rules": {
@@ -791,7 +793,7 @@
     },
     "set_ingredients_ready": {
       "name": "Ingredientes en casa",
-      "description": "Los ingredientes no se añaden; si no se cocina, pasa a la semana siguiente.",
+      "description": "Los ingredientes no se añaden (más).",
       "fields": {
         "dish_id": {
           "name": "Plato",
@@ -822,6 +824,20 @@
         "note": {
           "name": "Nota",
           "description": "Texto libre."
+        }
+      }
+    },
+    "carry_dish": {
+      "name": "Llevar a la próxima semana",
+      "description": "Un plato aún no cocinado de la semana en curso pasa a la nueva semana al cierre de la selección, sin volver a añadir sus ingredientes.",
+      "fields": {
+        "dish_id": {
+          "name": "Plato",
+          "description": "id de sensor.meal_planner_week (o su número)."
+        },
+        "carry": {
+          "name": "Llevar",
+          "description": "Apagado = no llevar, aunque el paso automático esté encendido."
         }
       }
     },

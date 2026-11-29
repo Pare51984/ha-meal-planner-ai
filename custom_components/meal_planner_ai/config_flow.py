@@ -49,6 +49,7 @@ from .const import (
     RELEASE_IMMEDIATE,
     RELEASE_TIMED,
     CONF_AI_SHOPPING,
+    CONF_CARRY_OVER,
     CONF_AI_TASK,
     CONF_AI_SEARCH,
     CONF_PROPOSALS_FROM,
@@ -356,6 +357,7 @@ class EssensplanerOptionsFlow(OptionsFlow):
                 self._new[key] = str(user_input[key])[:5]
             self._new[CONF_NOTIFY] = user_input.get(CONF_NOTIFY, [])
             self._new[CONF_DASHBOARD_PATH] = user_input.get(CONF_DASHBOARD_PATH, "")
+            self._new[CONF_CARRY_OVER] = user_input.get(CONF_CARRY_OVER, False)
             return self._save()
         day = sel.SelectSelector(sel.SelectSelectorConfig(
             options=WEEKDAYS, translation_key="weekday", mode=sel.SelectSelectorMode.DROPDOWN))
@@ -365,6 +367,7 @@ class EssensplanerOptionsFlow(OptionsFlow):
             vol.Required(CONF_PLAN_TIME, default=f"{opts[CONF_PLAN_TIME]}:00"[:8]): sel.TimeSelector(),
             vol.Required(CONF_DEADLINE_DAY, default=WEEKDAYS[opts[CONF_DEADLINE_DAY]]): day,
             vol.Required(CONF_DEADLINE_TIME, default=f"{opts[CONF_DEADLINE_TIME]}:00"[:8]): sel.TimeSelector(),
+            vol.Optional(CONF_CARRY_OVER, default=bool(opts[CONF_CARRY_OVER])): sel.BooleanSelector(),
             vol.Optional(CONF_NOTIFY, default=[n for n in opts[CONF_NOTIFY] if n in notify]): sel.SelectSelector(
                 sel.SelectSelectorConfig(options=notify, multiple=True, mode=sel.SelectSelectorMode.DROPDOWN)),
             vol.Optional(CONF_DASHBOARD_PATH, default=opts[CONF_DASHBOARD_PATH]): sel.TextSelector(),

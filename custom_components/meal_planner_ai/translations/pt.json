@@ -260,7 +260,8 @@
           "deadline_weekday": "Fecho: dia",
           "deadline_time": "Fecho: hora",
           "notify": "Notificações push para",
-          "dashboard_path": "Caminho do painel aberto pela notificação (p. ex. /essensplaner)"
+          "dashboard_path": "Caminho do painel aberto pela notificação (p. ex. /essensplaner)",
+          "carry_over": "Passar automaticamente o que não foi cozinhado para a semana nova"
         },
         "data_description": {
           "plan_weekday": "Neste dia a IA cria automaticamente as propostas da semana seguinte.",
@@ -268,7 +269,8 @@
           "deadline_weekday": "Escolhem-se pratos até este dia. Aqui começa a nova semana de refeições.",
           "deadline_time": "Hora a que fecha a escolha. Depois só ficam os pratos escolhidos.",
           "notify": "Quem recebe um aviso de novas propostas, compras libertadas ou erros? Vazio = sem avisos.",
-          "dashboard_path": "Página aberta pela notificação, p. ex. /essensplaner. Vazio = a notificação só abre a app."
+          "dashboard_path": "Página aberta pela notificação, p. ex. /essensplaner. Vazio = a notificação só abre a app.",
+          "carry_over": "Desligado: só passam os pratos em que tocarem «Próxima semana». Ligado: passam todos os pratos escolhidos que não foram cozinhados. O que já foi comprado não volta à lista."
         }
       },
       "rules": {
@@ -791,7 +793,7 @@
     },
     "set_ingredients_ready": {
       "name": "Ingredientes em casa",
-      "description": "Os ingredientes não são adicionados; se não for cozinhado, passa para a semana seguinte.",
+      "description": "Os ingredientes não são adicionados (mais).",
       "fields": {
         "dish_id": {
           "name": "Prato",
@@ -822,6 +824,20 @@
         "note": {
           "name": "Nota",
           "description": "Texto livre."
+        }
+      }
+    },
+    "carry_dish": {
+      "name": "Levar para a próxima semana",
+      "description": "Um prato ainda não cozinhado da semana em curso passa para a semana nova no fecho da seleção, sem voltar a adicionar os ingredientes.",
+      "fields": {
+        "dish_id": {
+          "name": "Prato",
+          "description": "id de sensor.meal_planner_week (ou o número)."
+        },
+        "carry": {
+          "name": "Levar",
+          "description": "Desligado = não levar, mesmo com a passagem automática ligada."
         }
       }
     },

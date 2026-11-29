@@ -12,7 +12,7 @@ const I18N = {
   de: {
     more: "Mehr Vorschläge", more_hint: "Holt 5 weitere Gerichte dazu, Gewähltes bleibt. Einfach auswählen, was passt.", cand: "Zur Auswahl für diese Woche", cand_hint: "kommt erst auf die Einkaufsliste, wenn ihr es wählt", plan_now: "Jetzt Vorschläge planen", plan_now_sure: "Nochmal tippen: jetzt planen", plan_now_hint: "Plant die kommende Woche sofort statt zum eingestellten Termin.", busy: "KI sucht Rezepte, 1 bis 3 Minuten …",
     shop_now: "{trip} jetzt einkaufen", shop_sure: "Nochmal tippen: {trip} kommt jetzt auf die Liste", shop_hint: "Ihr kauft früher ein? Dann kommt der Einkauf sofort auf die Einkaufsliste.",
-    tl_plan: "**{n} Vorschläge** kommen als Kacheln. Wünsche bis dahin unten unter **Essenswünsche** eintragen.", tl_deadline: "**Auswahlschluss:** nicht Gewähltes verschwindet, die Woche steht.", tl_release: "**{trip}** kommt auf die Einkaufsliste, später Gewähltes sofort.",
+    tl_plan: "**{n} Vorschläge** kommen als Kacheln. Wünsche bis dahin unten unter **Essenswünsche** eintragen.", tl_deadline: "**Auswahlschluss:** nicht Gewähltes verschwindet, die Woche steht. Mit „Nächste Woche“ markiertes, nicht Gekochtes kommt mit.", tl_release: "**{trip}** kommt auf die Einkaufsliste, später Gewähltes sofort.",
     title: "Essensplan", h_title: "So geht's", h_pick: "**Auswählen:** Pro Gericht einen Einkauf antippen ({trips}), nochmal tippen = abwählen. Gestrichelt = Tipp des Planers.", h_now: "{trip} kommt sofort nach dem Antippen auf die Einkaufsliste.", h_undo: "**Umentschieden?** Auf der Kachel **Doch nicht** drücken, die Zutaten kommen wieder von der Liste.", h_cook: "**Gekocht?** Kreis antippen. **Sterne** sind freiwillig und fließen in die nächsten Vorschläge ein.", sub_now: "sofort", sub_at: "ab {at}",
     x_changed: "Der Zeitplan hat sich geändert: Deine KI ist auf „{old}“ eingerichtet, jetzt gilt „{now}“. Schreib deiner KI noch einmal den Satz aus Schritt 3, damit sie die Aufgabe anpasst.",
     x_copy_phrase: "Satz kopieren", x_manual: "Klappt das nicht? Aufgabe von Hand anlegen", x_manual_hint: "Entweder die komplette Chat-Nachricht einfügen (mit Zeitplan und Text) oder in der KI selbst eine geplante Aufgabe mit dem Zeitplan oben und diesem Text anlegen.",
@@ -20,7 +20,7 @@ const I18N = {
     x_title: "Externe KI einrichten", x_intro: "Die Vorschläge kommen von einer KI außerhalb von Home Assistant, z. B. einer geplanten Aufgabe in deinem Claude- oder ChatGPT-Abo. Sie holt sich bei jedem Lauf den Auftrag mit deinen aktuellen Einstellungen und liefert die Gerichte zurück; der Essensplaner prüft jedes Gericht.", x_need: "Das brauchst du", x_when: "Wann die Aufgabe laufen soll", x_text: "Text für die geplante Aufgabe", x_copied: "Kopiert ✓",
     tab_plan: "Essensplan", tab_settings: "Einstellungen", prep: "Zubereitung {n} Min", meatless: "vegetarisch",
     lowchol: "cholesterinarm", foreign: "Rezept auf {lang}, in Cookidoo übersetzbar", own: "eigenes Rezept, Zutaten selbst eintragen",
-    carried: "aus letzter Woche", recipe: "Rezept ↗", loading: "lädt …", items_hint: "Angehakt = schon da, kommt nicht auf die Liste",
+    carried: "aus letzter Woche", carry: "Nächste Woche", carry_on: "kommt am Auswahlschluss in die neue Woche", recipe: "Rezept ↗", loading: "lädt …", items_hint: "Angehakt = schon da, kommt nicht auf die Liste",
     no_items: "Keine Zutatenliste verfügbar.", ready: "Zutaten schon da", part_n: "{n} schon da", partly: "Teilweise da …",
     not_on_list: "kommt nicht auf die Einkaufsliste", tip: "Tipp", declined: "abgewählt", declined_hint: ", Zutaten kommen von der Liste",
     undo: "Rückgängig", stars: "{n} Sterne", cooked: "gekocht", not_cooked: "noch nicht gekocht", how: "Wie war's?", note: "+ Notiz",
@@ -54,7 +54,7 @@ const I18N = {
   en: {
     more: "More suggestions", more_hint: "Adds 5 more dishes, picked ones stay. Just pick what fits.", cand: "To choose for this week", cand_hint: "only goes on the shopping list once you pick it", plan_now: "Plan suggestions now", plan_now_sure: "Tap again: plan now", plan_now_hint: "Plans the coming week right away instead of at the scheduled time.", busy: "AI is searching recipes, 1 to 3 minutes …",
     shop_now: "Shop {trip} now", shop_sure: "Tap again: {trip} goes on the list now", shop_hint: "Shopping earlier? Then this trip goes on the shopping list right away.",
-    tl_plan: "**{n} suggestions** arrive as tiles. Add wishes below under **Meal wishes** before then.", tl_deadline: "**Selection closes:** unpicked suggestions disappear, the week is set.", tl_release: "**{trip}** goes on the shopping list, later picks right away.",
+    tl_plan: "**{n} suggestions** arrive as tiles. Add wishes below under **Meal wishes** before then.", tl_deadline: "**Selection closes:** unpicked suggestions disappear, the week is set. Uncooked dishes marked “Next week” move on.", tl_release: "**{trip}** goes on the shopping list, later picks right away.",
     title: "Meal plan", h_title: "How it works", h_pick: "**Choose:** tap a shopping trip per dish ({trips}), tap again to deselect. Dashed = the planner's tip.", h_now: "{trip} goes on the shopping list as soon as you tap.", h_undo: "**Changed your mind?** Press **Not after all** on the tile, the ingredients come off the list.", h_cook: "**Cooked?** Tap the circle. **Stars** are optional and shape the next suggestions.", sub_now: "right away", sub_at: "from {at}",
     x_changed: "The schedule has changed: your AI is set up for “{old}”, now it is “{now}”. Send your AI the sentence from step 3 again so it updates the task.",
     x_copy_phrase: "Copy sentence", x_manual: "Doesn't work? Create the task by hand", x_manual_hint: "Either paste the full chat message (with schedule and text) or create a scheduled task in the AI yourself with the schedule above and this text.",
@@ -62,7 +62,7 @@ const I18N = {
     x_title: "Set up external AI", x_intro: "Proposals come from an AI outside Home Assistant, e.g. a scheduled task in your Claude or ChatGPT subscription. On every run it fetches the brief with your current settings and hands the dishes back; the meal planner checks every dish.", x_need: "What you need", x_when: "When the task should run", x_text: "Text for the scheduled task", x_copied: "Copied ✓",
     tab_plan: "Meal plan", tab_settings: "Settings", prep: "Ready in {n} min", meatless: "vegetarian",
     lowchol: "low cholesterol", foreign: "Recipe in {lang}, translatable in Cookidoo", own: "own recipe, add ingredients yourself",
-    carried: "from last week", recipe: "Recipe ↗", loading: "loading …", items_hint: "Ticked = already at home, not added to the list",
+    carried: "from last week", carry: "Next week", carry_on: "moves to the new week at the selection deadline", recipe: "Recipe ↗", loading: "loading …", items_hint: "Ticked = already at home, not added to the list",
     no_items: "No ingredient list available.", ready: "Have everything", part_n: "{n} at home", partly: "Partly at home …",
     not_on_list: "not added to the shopping list", tip: "Tip", declined: "removed", declined_hint: ", ingredients come off the list",
     undo: "Undo", stars: "{n} stars", cooked: "cooked", not_cooked: "not cooked yet", how: "How was it?", note: "+ Note",
@@ -96,7 +96,7 @@ const I18N = {
   es: {
     more: "Más propuestas", more_hint: "Añade 5 platos más, lo elegido se queda. Elegid lo que encaje.", cand: "Para elegir esta semana", cand_hint: "solo va a la lista al elegirlo", plan_now: "Planificar ahora", plan_now_sure: "Toca otra vez: planificar ahora", plan_now_hint: "Planifica la próxima semana ya, en lugar de a la hora fijada.", busy: "La IA busca recetas, de 1 a 3 minutos …",
     shop_now: "Comprar {trip} ahora", shop_sure: "Toca otra vez: {trip} pasa ahora a la lista", shop_hint: "¿Compráis antes? Entonces esta compra pasa ya a la lista.",
-    tl_plan: "Llegan **{n} propuestas** como tarjetas. Antes, añade deseos abajo en **Deseos de comida**.", tl_deadline: "**Cierre de la elección:** lo no elegido desaparece, la semana queda fijada.", tl_release: "**{trip}** pasa a la lista de la compra, lo elegido después al momento.",
+    tl_plan: "Llegan **{n} propuestas** como tarjetas. Antes, añade deseos abajo en **Deseos de comida**.", tl_deadline: "**Cierre de la elección:** lo no elegido desaparece, la semana queda fijada. Lo no cocinado marcado con «Próxima semana» pasa a la nueva.", tl_release: "**{trip}** pasa a la lista de la compra, lo elegido después al momento.",
     title: "Menú", h_title: "Cómo funciona", h_pick: "**Elegir:** toca una compra por plato ({trips}), otra vez = quitar. Discontinuo = consejo del planificador.", h_now: "{trip} pasa a la lista de la compra al tocarlo.", h_undo: "**¿Cambio de idea?** Pulsa **Mejor no** en la tarjeta, los ingredientes salen de la lista.", h_cook: "**¿Cocinado?** Toca el círculo. Las **estrellas** son opcionales y orientan las próximas propuestas.", sub_now: "al momento", sub_at: "desde {at}",
     x_changed: "El horario ha cambiado: tu IA está configurada para «{old}», ahora es «{now}». Envía de nuevo a tu IA la frase del paso 3 para que actualice la tarea.",
     x_copy_phrase: "Copiar frase", x_manual: "¿No funciona? Crear la tarea a mano", x_manual_hint: "Pega el mensaje completo (con horario y texto) o crea tú mismo en la IA una tarea programada con el horario de arriba y este texto.",
@@ -117,7 +117,7 @@ const I18N = {
     x_title: "Configurar IA externa", x_intro: "Las propuestas vienen de una IA fuera de Home Assistant, p. ej. una tarea programada en tu suscripción de Claude o ChatGPT. En cada ejecución recoge el encargo con tus ajustes actuales y devuelve los platos; el planificador comprueba cada plato.", x_need: "Lo que necesitas", x_when: "Cuándo debe ejecutarse la tarea", x_text: "Texto para la tarea programada", x_copied: "Copiado ✓",
     tab_plan: "Menú", tab_settings: "Ajustes", prep: "Listo en {n} min", meatless: "vegetariano",
     lowchol: "bajo en colesterol", foreign: "Receta en {lang}, traducible en Cookidoo", own: "receta propia, añade los ingredientes tú",
-    carried: "de la semana pasada", recipe: "Receta ↗", loading: "cargando …", items_hint: "Marcado = ya en casa, no va a la lista",
+    carried: "de la semana pasada", carry: "Próxima semana", carry_on: "pasa a la semana nueva al cierre de la selección", recipe: "Receta ↗", loading: "cargando …", items_hint: "Marcado = ya en casa, no va a la lista",
     no_items: "No hay lista de ingredientes.", ready: "Lo tengo todo", part_n: "{n} en casa", partly: "Parte en casa …",
     not_on_list: "no va a la lista de la compra", tip: "Consejo", declined: "descartado", declined_hint: ", los ingredientes salen de la lista",
     undo: "Deshacer", stars: "{n} estrellas", cooked: "cocinado", not_cooked: "aún sin cocinar", how: "¿Qué tal?", note: "+ Nota",
@@ -138,7 +138,7 @@ const I18N = {
   pt: {
     more: "Mais sugestões", more_hint: "Acrescenta mais 5 pratos, o escolhido fica. Escolham o que servir.", cand: "Para escolher esta semana", cand_hint: "só vai para a lista quando o escolherem", plan_now: "Planear agora", plan_now_sure: "Toca outra vez: planear agora", plan_now_hint: "Planeia a próxima semana já, em vez de à hora definida.", busy: "A IA procura receitas, 1 a 3 minutos …",
     shop_now: "Comprar {trip} agora", shop_sure: "Toca outra vez: {trip} vai agora para a lista", shop_hint: "Vão às compras mais cedo? Então esta compra vai já para a lista.",
-    tl_plan: "Chegam **{n} sugestões** como cartões. Antes disso, adiciona desejos abaixo em **Desejos de refeição**.", tl_deadline: "**Fecho da escolha:** o que não foi escolhido desaparece, a semana fica definida.", tl_release: "**{trip}** vai para a lista de compras, escolhas posteriores de imediato.",
+    tl_plan: "Chegam **{n} sugestões** como cartões. Antes disso, adiciona desejos abaixo em **Desejos de refeição**.", tl_deadline: "**Fecho da escolha:** o que não foi escolhido desaparece, a semana fica definida. O que não foi cozinhado e marcado com «Próxima semana» passa para a nova.", tl_release: "**{trip}** vai para a lista de compras, escolhas posteriores de imediato.",
     title: "Ementa", h_title: "Como funciona", h_pick: "**Escolher:** toca numa compra por prato ({trips}), de novo = retirar. Tracejado = dica do planeador.", h_now: "{trip} vai para a lista de compras ao tocar.", h_undo: "**Mudaste de ideias?** Carrega em **Afinal não** no cartão, os ingredientes saem da lista.", h_cook: "**Cozinhado?** Toca no círculo. As **estrelas** são opcionais e orientam as próximas sugestões.", sub_now: "já", sub_at: "a partir de {at}",
     x_changed: "O horário mudou: a tua IA está configurada para «{old}», agora é «{now}». Envia de novo à tua IA a frase do passo 3 para atualizar a tarefa.",
     x_copy_phrase: "Copiar frase", x_manual: "Não funciona? Criar a tarefa à mão", x_manual_hint: "Cola a mensagem completa (com horário e texto) ou cria tu mesmo na IA uma tarefa agendada com o horário acima e este texto.",
@@ -159,7 +159,7 @@ const I18N = {
     x_title: "Configurar IA externa", x_intro: "As propostas vêm de uma IA fora do Home Assistant, p. ex. uma tarefa agendada na tua subscrição Claude ou ChatGPT. Em cada execução vai buscar o pedido com as tuas definições atuais e devolve os pratos; o planeador verifica cada prato.", x_need: "O que precisas", x_when: "Quando a tarefa deve correr", x_text: "Texto para a tarefa agendada", x_copied: "Copiado ✓",
     tab_plan: "Ementa", tab_settings: "Definições", prep: "Pronto em {n} min", meatless: "vegetariano",
     lowchol: "baixo colesterol", foreign: "Receita em {lang}, traduzível no Cookidoo", own: "receita própria, adiciona os ingredientes",
-    carried: "da semana passada", recipe: "Receita ↗", loading: "a carregar …", items_hint: "Marcado = já em casa, não vai para a lista",
+    carried: "da semana passada", carry: "Próxima semana", carry_on: "passa para a semana nova no fecho da seleção", recipe: "Receita ↗", loading: "a carregar …", items_hint: "Marcado = já em casa, não vai para a lista",
     no_items: "Sem lista de ingredientes.", ready: "Tenho tudo", part_n: "{n} em casa", partly: "Parte em casa …",
     not_on_list: "não vai para a lista de compras", tip: "Dica", declined: "removido", declined_hint: ", os ingredientes saem da lista",
     undo: "Desfazer", stars: "{n} estrelas", cooked: "cozinhado", not_cooked: "ainda não cozinhado", how: "Que tal?", note: "+ Nota",
@@ -180,7 +180,7 @@ const I18N = {
   fr: {
     more: "Plus de propositions", more_hint: "Ajoute 5 plats de plus, les choix restent. Prenez ce qui convient.", cand: "À choisir cette semaine", cand_hint: "ne va sur la liste qu’une fois choisi", plan_now: "Planifier maintenant", plan_now_sure: "Touchez encore : planifier maintenant", plan_now_hint: "Planifie la semaine prochaine tout de suite au lieu de l'heure prévue.", busy: "L'IA cherche des recettes, 1 à 3 minutes …",
     shop_now: "Faire {trip} maintenant", shop_sure: "Touchez encore : {trip} va sur la liste maintenant", shop_hint: "Vous faites les courses plus tôt ? Cette course va tout de suite sur la liste.",
-    tl_plan: "**{n} propositions** arrivent en tuiles. Ajoutez vos envies avant, ci-dessous sous **Envies de repas**.", tl_deadline: "**Clôture du choix :** ce qui n'est pas choisi disparaît, la semaine est fixée.", tl_release: "**{trip}** va sur la liste de courses, les choix suivants tout de suite.",
+    tl_plan: "**{n} propositions** arrivent en tuiles. Ajoutez vos envies avant, ci-dessous sous **Envies de repas**.", tl_deadline: "**Clôture du choix :** ce qui n'est pas choisi disparaît, la semaine est fixée. Les plats non cuisinés marqués « Semaine prochaine » sont reportés.", tl_release: "**{trip}** va sur la liste de courses, les choix suivants tout de suite.",
     title: "Menu", h_title: "Mode d'emploi", h_pick: "**Choisir :** touchez une course par plat ({trips}), à nouveau = retirer. Pointillés = conseil du planificateur.", h_now: "{trip} va sur la liste de courses dès que vous touchez.", h_undo: "**Changé d'avis ?** Appuyez sur **Finalement non** sur la tuile, les ingrédients quittent la liste.", h_cook: "**Cuisiné ?** Touchez le cercle. Les **étoiles** sont facultatives et guident les prochaines propositions.", sub_now: "tout de suite", sub_at: "dès {at}",
     x_changed: "L'horaire a changé : ton IA est configurée pour « {old} », maintenant c'est « {now} ». Renvoie à ton IA la phrase de l'étape 3 pour qu'elle mette la tâche à jour.",
     x_copy_phrase: "Copier la phrase", x_manual: "Ça ne marche pas ? Créer la tâche à la main", x_manual_hint: "Colle le message complet (avec horaire et texte) ou crée toi-même dans l'IA une tâche planifiée avec l'horaire ci-dessus et ce texte.",
@@ -201,7 +201,7 @@ const I18N = {
     x_title: "Configurer une IA externe", x_intro: "Les propositions viennent d'une IA hors de Home Assistant, p. ex. une tâche planifiée dans ton abonnement Claude ou ChatGPT. À chaque exécution, elle récupère la demande avec tes réglages actuels et renvoie les plats ; le planificateur vérifie chaque plat.", x_need: "Ce qu'il te faut", x_when: "Quand la tâche doit s'exécuter", x_text: "Texte de la tâche planifiée", x_copied: "Copié ✓",
     tab_plan: "Menu", tab_settings: "Réglages", prep: "Prêt en {n} min", meatless: "végétarien",
     lowchol: "pauvre en cholestérol", foreign: "Recette en {lang}, traduisible dans Cookidoo", own: "recette perso, ajoute les ingrédients toi-même",
-    carried: "de la semaine dernière", recipe: "Recette ↗", loading: "chargement …", items_hint: "Coché = déjà à la maison, pas sur la liste",
+    carried: "de la semaine dernière", carry: "Semaine prochaine", carry_on: "passe dans la nouvelle semaine à la clôture", recipe: "Recette ↗", loading: "chargement …", items_hint: "Coché = déjà à la maison, pas sur la liste",
     no_items: "Pas de liste d'ingrédients.", ready: "J'ai tout", part_n: "{n} à la maison", partly: "En partie …",
     not_on_list: "ne va pas sur la liste de courses", tip: "Conseil", declined: "retiré", declined_hint: ", les ingrédients sortent de la liste",
     undo: "Annuler", stars: "{n} étoiles", cooked: "cuisiné", not_cooked: "pas encore cuisiné", how: "C'était comment ?", note: "+ Note",
@@ -583,6 +583,9 @@ class EssensplanerCard extends HTMLElement {
           <div class="txt"><div class="name">${esc(d.title)}</div>${info(d)}</div>${this._config.images === false ? "" : thumbHtml(d.image, "thumb", d.title)}</div>
         ${tripBtns(d)}${ready(d)}${sel ? "" : `<div class="darow"><button class="small" data-act="drop" data-id="${esc(d.id)}">✕ ${t("drop")}</button></div>`}</div>`;
     };
+    // nicht gekocht: von Hand in die nächste Woche mitnehmen (ohne Angabe gilt die Einstellung)
+    const carries = (d) => (d.carry === true || d.carry === false ? d.carry : !!(sched && sched.carry_over));
+    const carryRow = (d) => (!trips.some((x) => x.key === d.choice) ? "" : `<div class="darow"><button class="small ${carries(d) ? "on" : ""}" data-act="carry" data-id="${esc(d.id)}">${carries(d) ? "✓ " : "→ "}${t("carry")}</button><span class="hint">${carries(d) ? t("carry_on") : ""}</span></div>`);
     const weekTile = (d) => {
       const done = !!d.cooked_on;
       const declined = d.choice === "declined";
@@ -602,7 +605,7 @@ class EssensplanerCard extends HTMLElement {
           ${this._rateAsk && this._rateAsk.id === d.id ? rateAskHtml(this._rateAsk, d.rating, "star_yes") : ""}
           ${d.rating ? `<button class="small" data-act="note" data-id="${esc(d.id)}">${t("note")}</button>` : ""}
           ${!done && !d.rating ? `<button class="small" data-act="decline" data-id="${esc(d.id)}">${t("decline")}</button>` : ""}${link(d)}</div>
-        ${!done ? ready(d) : ""}
+        ${!done ? ready(d) : ""}${!done ? carryRow(d) : ""}
         ${open ? `<div class="rbox"><input id="r-${esc(d.id)}" placeholder="${esc(t("note_ph"))}"><button class="small on" data-act="save" data-id="${esc(d.id)}">${t("save")}</button></div>` : ""}
       </div>`;
     };
@@ -724,6 +727,7 @@ class EssensplanerCard extends HTMLElement {
       if (act === "pick") this._svc("choose_dish", { dish_id: d.id, choice: d.choice === el.dataset.trip ? "none" : el.dataset.trip });
       else if (act === "ready") this._svc("set_ingredients_ready", { dish_id: d.id, ready: !d.ingredients_ready });
       else if (act === "cooked") this._svc("mark_cooked", { dish_id: d.id, cooked: !d.cooked_on });
+      else if (act === "carry") this._svc("carry_dish", { dish_id: d.id, carry: !carries(d) });
       else if (act === "star") {
         const n = +el.dataset.n;
         if (d.rating && d.rating !== n) { this._rateAsk = { id: d.id, n }; return this._render(); }  // ändern: erst bestätigen

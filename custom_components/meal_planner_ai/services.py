@@ -635,6 +635,13 @@ async def _set_ingredients_ready(call: ServiceCall) -> ServiceResponse:
     return await _planner(call).async_set_ready(call.data["dish_id"], call.data["ready"])
 
 
+CARRY_SCHEMA = vol.Schema({vol.Required("dish_id"): cv.string, vol.Optional("carry", default=True): cv.boolean})
+
+
+async def _carry_dish(call: ServiceCall) -> ServiceResponse:
+    return await _planner(call).async_set_carry(call.data["dish_id"], call.data["carry"])
+
+
 async def _mark_cooked(call: ServiceCall) -> ServiceResponse:
     return await _planner(call).async_mark_cooked(
         call.data["dish_id"], call.data["cooked"], call.data.get("rating"), call.data.get("note"))
@@ -707,6 +714,7 @@ SERVICES: list[tuple[str, Any, vol.Schema, SupportsResponse]] = [
     ("choose_dish", _choose_dish, CHOOSE_SCHEMA, SupportsResponse.OPTIONAL),
     ("set_ingredients_ready", _set_ingredients_ready, READY_SCHEMA, SupportsResponse.OPTIONAL),
     ("mark_cooked", _mark_cooked, COOKED_SCHEMA, SupportsResponse.OPTIONAL),
+    ("carry_dish", _carry_dish, CARRY_SCHEMA, SupportsResponse.OPTIONAL),
     ("dish_items", _dish_items, DISH_SCHEMA, SupportsResponse.ONLY),
     ("set_items_at_home", _set_items_at_home, ITEMS_SCHEMA, SupportsResponse.OPTIONAL),
     ("finalize_week", _finalize_week, vol.Schema({}), SupportsResponse.OPTIONAL),

@@ -41,6 +41,12 @@ Beispiel mit den Standardwerten: Vorschläge Freitag 18:00, Auswahlschluss Samst
 **Keine Wiederholung:** Gerichte der laufenden Woche kommen nie automatisch in die nächsten Vorschläge, auch nicht,
 wenn schon eingekauft und noch nicht gekocht wurde. Soll ein Gericht wieder auf den Plan, wünscht ihr es euch ausdrücklich.
 
+**Nicht geschafft? In die nächste Woche mitnehmen:** Jedes gewählte, noch nicht gekochte Gericht der laufenden Woche hat
+den Knopf **„→ Nächste Woche“**. Am Auswahlschluss kommt es dann zusätzlich zu euren neuen Gerichten in die neue Woche,
+mit demselben Einkauf. Was schon eingekauft oder auf der Liste ist, kommt nicht nochmal drauf. Kocht ihr es vorher doch
+noch, bleibt es einfach in der alten Woche. Wer das immer will: **Konfigurieren → Zeitplan → Nicht Gekochtes automatisch
+in die neue Woche**. Dann kommen alle gewählten, nicht gekochten Gerichte mit, und der Knopf dient zum Abwählen.
+
 **Neustart oder Ausfall:** Der Essensplaner prüft stündlich, ob etwas fällig ist, und holt Verpasstes nach (z. B. nach
 einem Neustart). Scheitert die KI, versucht er es bis zu drei Mal und meldet den Fehler einmal per Push.
 

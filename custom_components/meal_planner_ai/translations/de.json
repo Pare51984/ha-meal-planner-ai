@@ -260,7 +260,8 @@
           "deadline_weekday": "Auswahlschluss: Wochentag",
           "deadline_time": "Auswahlschluss: Uhrzeit",
           "notify": "Push-Benachrichtigungen an",
-          "dashboard_path": "Dashboard-Pfad zum Öffnen aus der Push (z. B. /essensplaner)"
+          "dashboard_path": "Dashboard-Pfad zum Öffnen aus der Push (z. B. /essensplaner)",
+          "carry_over": "Nicht Gekochtes automatisch in die neue Woche"
         },
         "data_description": {
           "plan_weekday": "An diesem Tag erstellt die KI automatisch die Vorschläge für die nächste Woche.",
@@ -268,7 +269,8 @@
           "deadline_weekday": "Bis zu diesem Tag wählt ihr aus. Gleichzeitig beginnt hier die neue Essenswoche.",
           "deadline_time": "Uhrzeit des Auswahlschlusses. Danach bleiben nur die gewählten Gerichte übrig.",
           "notify": "Wer bekommt eine Push, wenn neue Vorschläge da sind, ein Einkauf freigegeben wird oder etwas schiefgeht? Leer = keine Push.",
-          "dashboard_path": "Seite, die sich beim Antippen der Push öffnet, z. B. /essensplaner (eigene Seite) oder /lovelace/essensplaner (Ansicht im Dashboard). Leer = die Push öffnet nur die App."
+          "dashboard_path": "Seite, die sich beim Antippen der Push öffnet, z. B. /essensplaner (eigene Seite) oder /lovelace/essensplaner (Ansicht im Dashboard). Leer = die Push öffnet nur die App.",
+          "carry_over": "Aus: Nur Gerichte, bei denen ihr „Nächste Woche“ antippt, kommen am Auswahlschluss mit. An: Alle gewählten, noch nicht gekochten Gerichte kommen mit. Schon Eingekauftes kommt nicht nochmal auf die Liste."
         }
       },
       "rules": {
@@ -791,7 +793,7 @@
     },
     "set_ingredients_ready": {
       "name": "Zutaten schon da",
-      "description": "Zutaten kommen nicht (mehr) auf die Liste; ungekocht wandert das Gericht in die nächste Woche.",
+      "description": "Zutaten kommen nicht (mehr) auf die Liste.",
       "fields": {
         "dish_id": {
           "name": "Gericht",
@@ -822,6 +824,20 @@
         "note": {
           "name": "Notiz",
           "description": "z. B. „mehr Knoblauch“."
+        }
+      }
+    },
+    "carry_dish": {
+      "name": "In nächste Woche mitnehmen",
+      "description": "Ein noch nicht gekochtes Gericht der laufenden Woche kommt am Auswahlschluss in die neue Woche, ohne dass seine Zutaten nochmal auf die Liste kommen.",
+      "fields": {
+        "dish_id": {
+          "name": "Gericht",
+          "description": "id aus sensor.meal_planner_week (oder die Nummer)."
+        },
+        "carry": {
+          "name": "Mitnehmen",
+          "description": "Aus = nicht mitnehmen, auch wenn die automatische Übernahme eingeschaltet ist."
         }
       }
     },

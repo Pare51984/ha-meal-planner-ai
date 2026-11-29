@@ -245,6 +245,17 @@ set_ingredients_ready:
       selector:
         boolean:
 
+carry_dish:
+  fields:
+    dish_id:
+      required: true
+      selector:
+        text:
+    carry:
+      default: true
+      selector:
+        boolean:
+
 mark_cooked:
   fields:
     dish_id:

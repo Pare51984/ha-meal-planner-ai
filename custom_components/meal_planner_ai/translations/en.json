@@ -260,7 +260,8 @@
           "deadline_weekday": "Deadline: weekday",
           "deadline_time": "Deadline: time",
           "notify": "Push notifications to",
-          "dashboard_path": "Dashboard path opened from the push (e.g. /essensplaner)"
+          "dashboard_path": "Dashboard path opened from the push (e.g. /essensplaner)",
+          "carry_over": "Carry over uncooked dishes automatically"
         },
         "data_description": {
           "plan_weekday": "On this day the AI creates next week's proposals automatically.",
@@ -268,7 +269,8 @@
           "deadline_weekday": "Pick dishes until this day. The new meal week starts here.",
           "deadline_time": "Time the choice closes. Afterwards only picked dishes remain.",
           "notify": "Who gets a push for new proposals, released shopping or errors? Empty = no push.",
-          "dashboard_path": "Page opened from the push, e.g. /essensplaner. Empty = the push just opens the app."
+          "dashboard_path": "Page opened from the push, e.g. /essensplaner. Empty = the push just opens the app.",
+          "carry_over": "Off: only dishes where you tap “Next week” move on at the selection deadline. On: all picked dishes that were not cooked move on. Ingredients already bought are not added again."
         }
       },
       "rules": {
@@ -791,7 +793,7 @@
     },
     "set_ingredients_ready": {
       "name": "Ingredients at home",
-      "description": "Ingredients are not added; carried over if not cooked.",
+      "description": "Ingredients are not added (any more).",
       "fields": {
         "dish_id": {
           "name": "Dish",
@@ -822,6 +824,20 @@
         "note": {
           "name": "Note",
           "description": "Free text."
+        }
+      }
+    },
+    "carry_dish": {
+      "name": "Take to next week",
+      "description": "An uncooked dish of the running week moves to the new week at the selection deadline, without adding its ingredients again.",
+      "fields": {
+        "dish_id": {
+          "name": "Dish",
+          "description": "id from sensor.meal_planner_week (or its number)."
+        },
+        "carry": {
+          "name": "Take along",
+          "description": "Off = don't take it, even with automatic carry-over on."
         }
       }
     },

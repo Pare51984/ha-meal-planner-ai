@@ -35,6 +35,7 @@ from .const import (
     CHOICE_DECLINED,
     CHOICE_NONE,
     CONF_AI_SHOPPING,
+    CONF_CARRY_OVER,
     CONF_AI_TASK,
     CONF_CATALOG,
     CONF_DASHBOARD_PATH,
@@ -225,6 +226,7 @@ def new_dish(**fields: Any) -> dict[str, Any]:
         "rating": None,
         "note": None,
         "carried": False,
+        "carry": None,  # in die nächste Woche mitnehmen: None = wie eingestellt, True/False = von Hand
         "checked": True,
     }
     dish.update(fields)
@@ -502,6 +504,8 @@ class WeekPlanner:
                 await async_remove_tag(self.hass, target, dish["title"], self.store)
                 dish["on_list"] = False
         kept = [d for d in nxt["dishes"] if d["choice"] in self.trip_keys]
+        carried = self._carry_over(kept)
+        kept = carried + kept
         per_trip = {k: sum(1 for d in kept if d["choice"] == k) for k in self.trip_keys}
         nxt["dishes"] = kept
         nxt["finalized_at"] = dt_util.now().isoformat()
@@ -513,8 +517,43 @@ class WeekPlanner:
         self.boards["next"] = None
         self._changed()
         trips = ", ".join(f"{n} × {self.trip_name(k)}" for k, n in per_trip.items())
+        if carried:
+            trips += msg(self.settings, "carried", n=len(carried))
         await self.async_notify(msg(self.settings, "done_title"), msg(self.settings, "done", kw=nxt["kw"], trips=trips))
-        return {"finalized": True, "per_trip": {self.trip_name(k): n for k, n in per_trip.items()}}
+        return {"finalized": True, "per_trip": {self.trip_name(k): n for k, n in per_trip.items()},
+                "carried": [d["title"] for d in carried]}
+
+    def carries(self, dish: dict[str, Any]) -> bool:
+        """Geht das Gericht am Auswahlschluss in die neue Woche? Nur gewählt und noch nicht gekocht."""
+        if dish.get("cooked_on") or dish.get("choice") not in self.trip_keys:
+            return False
+        flag = dish.get("carry")
+        return bool(self.settings[CONF_CARRY_OVER]) if flag is None else bool(flag)
+
+    def _carry_over(self, kept: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Nicht gekochte Gerichte der endenden Woche als Kopie in die neue Woche (Knopf oder Einstellung)."""
+        taken = {_norm_title(d["title"]) for d in kept}
+        carried: list[dict[str, Any]] = []
+        for dish in (self.boards.get("current") or {}).get("dishes", []):
+            if not self.carries(dish) or _norm_title(dish["title"]) in taken:
+                continue
+            taken.add(_norm_title(dish["title"]))
+            # schon eingekauft oder auf der Liste: nicht nochmal eintragen, die Einträge bleiben, wie sie sind
+            bought = bool(dish["ingredients_ready"] or dish["on_list"])
+            carried.append({**dish, "id": uuid.uuid4().hex[:8], "carried": True, "carry": None,
+                            "tip": dish["choice"], "on_list": False, "ingredients_ready": bought})
+        return carried
+
+    async def async_set_carry(self, dish_id: str, carry: bool) -> dict[str, Any]:
+        """Gericht der laufenden Woche von Hand in die nächste Woche mitnehmen (oder nicht)."""
+        key, _, dish = self.find(dish_id)
+        if key != "current":
+            raise ServiceValidationError("Nur Gerichte der laufenden Woche können mitgenommen werden.")
+        if dish.get("cooked_on"):
+            raise ServiceValidationError(f"'{dish['title']}' ist schon gekocht.")
+        dish["carry"] = carry
+        self._changed()
+        return {"dish": dish, "carries": self.carries(dish)}
 
     async def async_import_week(self, dishes: list[dict[str, Any]], board_key: str = "current") -> dict[str, Any]:
         """Woche von außen übernehmen (Umstieg von einem anderen Planer) oder Vorschläge verwerfen.
