@@ -21,6 +21,7 @@ STORAGE_KEY_WISHES = f"{DOMAIN}.wishes"
 # --- Optionen (Schlüssel in entry.options) -------------------------------
 CONF_SHOPPING_LIST = "shopping_list"  # entity_id oder OWN_LIST
 OWN_LIST = "own"
+NO_LIST = "none"  # keine Einkaufsliste: Zutaten werden nirgends eingetragen
 CONF_RECIPES_PER_WEEK = "recipes_per_week"
 CONF_DIET = "diet"  # {diet_key: {"mode": ..., "count": int}}
 CONF_KCAL_MAX = "kcal_max"

@@ -71,7 +71,7 @@ from .const import (
 )
 from .planning import dish_matches, enabled_sources
 from .search import NO_SEARCH, TESTED, async_search, relevant, same_dish
-from .const import CONF_REGION, REGION_LANGUAGE
+from .const import CONF_REGION, CONF_SHOPPING_LIST, NO_LIST, REGION_LANGUAGE
 from .shopping import (
     apply_catalog,
     async_add_items,
@@ -290,7 +290,7 @@ class WeekPlanner:
         return "next" if self.boards.get("next") else "current"
 
     # ----------------------------------------------------------- Einkauf ---
-    def _list_entity(self) -> str:
+    def _list_entity(self) -> str | None:
         from .services import _list_entity
 
         return _list_entity(self.hass, self.entry)
@@ -364,6 +364,8 @@ class WeekPlanner:
         return kept, skipped
 
     def _wants_list(self, board: dict[str, Any], dish: dict[str, Any]) -> bool:
+        if self.settings[CONF_SHOPPING_LIST] == NO_LIST:
+            return False
         if dish["ingredients_ready"] or dish["own_recipe"] or not dish.get("recipe_id"):
             return False
         if dish["choice"] not in self.trip_keys:

@@ -30,6 +30,7 @@ from .const import (
     DOMAIN,
     FETCH_TIMEOUT,
     MAX_HTML_BYTES,
+    NO_LIST,
     OWN_LIST,
     RATING_MAX,
     RATING_MIN,
@@ -196,8 +197,11 @@ def _require(store: RecipeStore, data: dict[str, Any]) -> dict[str, Any]:
     return recipe
 
 
-def _list_entity(hass: HomeAssistant, entry: EssensplanerConfigEntry) -> str:
+def _list_entity(hass: HomeAssistant, entry: EssensplanerConfigEntry) -> str | None:
+    """Ziel-Liste; None bei der Einstellung „keine Einkaufsliste“."""
     target = _settings(entry)[CONF_SHOPPING_LIST]
+    if target == NO_LIST:
+        return None
     if target == OWN_LIST or not target:
         from homeassistant.helpers import entity_registry as er
 
@@ -334,6 +338,9 @@ async def _delete_recipe(call: ServiceCall) -> ServiceResponse:
 async def _add_to_shopping_list(call: ServiceCall) -> ServiceResponse:
     hass = call.hass
     entry = _entry(hass)
+    target = _list_entity(hass, entry)
+    if target is None:
+        raise ServiceValidationError("Es ist keine Einkaufsliste eingestellt (Einstellungen → Einkaufsliste).")
     store = entry.runtime_data.store
     recipe = _find(store, call.data)
     if recipe is None or recipe.get("stub"):
@@ -353,7 +360,6 @@ async def _add_to_shopping_list(call: ServiceCall) -> ServiceResponse:
     settings = _settings(entry)
     portions = call.data.get("servings") or settings["portions"]
     items, staples = await entry.runtime_data.planner.async_recipe_items(recipe, portions)
-    target = _list_entity(hass, entry)
     written = await async_add_items(hass, target, items, recipe.get("title") or recipe["id"], store)
     store.update_history(recipe["id"], status=STATUS_BOUGHT)
     fmt = lambda i: f"{i['name']} ({i['spec']})" if i["spec"] else i["name"]  # noqa: E731
