@@ -11,7 +11,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, SIGNAL_BOARD_UPDATED, TRIP_KEYS
+from .const import CONF_SHOPPING_LIST, DOMAIN, NO_LIST, SIGNAL_BOARD_UPDATED, TRIP_KEYS
 
 DISH_FIELDS = (
     "id", "nr", "title", "url", "time_min", "kcal", "kcal_note", "meatless", "low_cholesterol",
@@ -70,7 +70,8 @@ class BoardSensor(SensorEntity):
         schedule = {k: settings.get(k) for k in SCHEDULE_KEYS}
         extra = {"trips": trips, "schedule": schedule,
                  "wishes_entity": self._entry.runtime_data.planner.wishes_entity(),
-                 "busy": self._entry.runtime_data.planner.busy}
+                 "busy": self._entry.runtime_data.planner.busy,
+                 "shopping_list": settings.get(CONF_SHOPPING_LIST) != NO_LIST}
         if not board:
             return {**extra, "dishes": []}
         store = self._entry.runtime_data.store

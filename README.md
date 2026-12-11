@@ -40,6 +40,8 @@ No extra app and no cloud service of its own: recipes are read straight from the
 2. Restart Home Assistant.
 3. Settings → Devices & services → Add integration → **Meal Planner AI**. Pick region, shopping list,
    kitchen devices, AI and where the card should appear.
+   If you manage your shopping list elsewhere (e.g. Grocy), choose **No shopping list**: the planner then
+   only plans and never adds ingredients anywhere.
 
 All further settings are under **Configure** or in the card's **Settings** tab (admins only).
 

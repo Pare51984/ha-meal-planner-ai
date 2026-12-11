@@ -73,19 +73,19 @@ def msg(settings: dict[str, Any], key: str, **values: Any) -> str:
 
 # Feste Auswahltexte in Formularen und Ansichten (Sprache des HA-Profils bzw. der Instanz)
 UI: dict[str, dict[str, str]] = {
-    "de": {"own_list": "Eigene Liste des Essensplaners anlegen", "no_ai": "Keine KI",
+    "de": {"no_list": "Keine Einkaufsliste (Zutaten werden nirgends eingetragen)", "own_list": "Eigene Liste des Essensplaners anlegen", "no_ai": "Keine KI",
            "no_agent": "Keine (die KI oben sucht selbst)", "no": "Nein", "trip": "Einkauf {i}", "view": "Essen",
            "panel": "Essensplaner", "web_on": "Websuche an"},
-    "en": {"own_list": "Create the meal planner's own list", "no_ai": "No AI",
+    "en": {"no_list": "No shopping list (ingredients are not added anywhere)", "own_list": "Create the meal planner's own list", "no_ai": "No AI",
            "no_agent": "None (the AI above searches itself)", "no": "No", "trip": "Shopping {i}", "view": "Meals",
            "panel": "Meal Planner", "web_on": "web search on"},
-    "es": {"own_list": "Crear la lista propia del planificador", "no_ai": "Sin IA",
+    "es": {"no_list": "Sin lista de la compra (los ingredientes no se añaden a ninguna)", "own_list": "Crear la lista propia del planificador", "no_ai": "Sin IA",
            "no_agent": "Ninguno (la IA de arriba busca sola)", "no": "No", "trip": "Compra {i}", "view": "Comidas",
            "panel": "Planificador", "web_on": "búsqueda web activa"},
-    "pt": {"own_list": "Criar a lista própria do planeador", "no_ai": "Sem IA",
+    "pt": {"no_list": "Sem lista de compras (os ingredientes não são adicionados)", "own_list": "Criar a lista própria do planeador", "no_ai": "Sem IA",
            "no_agent": "Nenhum (a IA acima pesquisa sozinha)", "no": "Não", "trip": "Compras {i}", "view": "Refeições",
            "panel": "Planeador", "web_on": "pesquisa web ativa"},
-    "fr": {"own_list": "Créer la liste propre du planificateur", "no_ai": "Pas d'IA",
+    "fr": {"no_list": "Pas de liste de courses (les ingrédients ne sont ajoutés nulle part)", "own_list": "Créer la liste propre du planificateur", "no_ai": "Pas d'IA",
            "no_agent": "Aucun (l'IA ci-dessus cherche elle-même)", "no": "Non", "trip": "Courses {i}", "view": "Repas",
            "panel": "Planificateur", "web_on": "recherche web activée"},
 }

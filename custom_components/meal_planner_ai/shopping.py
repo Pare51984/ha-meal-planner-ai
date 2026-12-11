@@ -264,11 +264,13 @@ async def _item_call(hass: HomeAssistant, entity_id: str, service: str, data: di
 
 
 async def async_add_items(
-    hass: HomeAssistant, entity_id: str, items: list[dict[str, str]], tag: str, store: Any = None
+    hass: HomeAssistant, entity_id: str | None, items: list[dict[str, str]], tag: str, store: Any = None
 ) -> list[dict[str, str]]:
     """Zutaten eines Gerichts eintragen; vorhandene offene Artikel bekommen einen weiteren Teil.
 
     store: Rezeptspeicher, in dem gemerkt wird, welche Einträge wir selbst angelegt haben."""
+    if not entity_id:  # Einstellung „keine Einkaufsliste“
+        return []
     owned = _Owned(store, entity_id)
     features = await _features(hass, entity_id)
     if not features & TodoListEntityFeature.CREATE_TODO_ITEM:
@@ -324,7 +326,7 @@ async def async_add_items(
     return result
 
 
-async def async_remove_tag(hass: HomeAssistant, entity_id: str, tag: str, store: Any = None) -> list[str]:
+async def async_remove_tag(hass: HomeAssistant, entity_id: str | None, tag: str, store: Any = None) -> list[str]:
     """Alle Teile eines Gerichts aus offenen Einträgen entfernen.
 
     Leer gewordene Einträge werden nur gelöscht, wenn wir sie selbst angelegt haben; bei Einträgen
@@ -332,6 +334,8 @@ async def async_remove_tag(hass: HomeAssistant, entity_id: str, tag: str, store:
 
     Nach jeder Änderung wird die Liste neu gelesen, weil manche Listen dabei die IDs neu vergeben.
     Einträge, die es nicht mehr gibt, werden still übergangen (dann ist ja nichts mehr auszutragen)."""
+    if not entity_id:  # Einstellung „keine Einkaufsliste“
+        return []
     owned = _Owned(store, entity_id)
     features = await _features(hass, entity_id)
     with_desc = bool(features & TodoListEntityFeature.SET_DESCRIPTION_ON_ITEM)

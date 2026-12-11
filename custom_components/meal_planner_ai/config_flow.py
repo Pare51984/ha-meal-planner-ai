@@ -77,6 +77,7 @@ from .const import (
     DOMAIN,
     MODE_COUNT,
     MODE_OFF,
+    NO_LIST,
     OWN_LIST,
     PRESET_SOURCES,
 )
@@ -105,7 +106,9 @@ def _writable_lists(hass: HomeAssistant) -> list[sel.SelectOptionDict]:
 
 
 def _list_schema(hass: HomeAssistant, current: str | None) -> vol.Schema:
-    options = _writable_lists(hass) + [{"value": OWN_LIST, "label": ui(hass.config.language, "own_list")}]
+    lang = hass.config.language
+    options = _writable_lists(hass) + [{"value": OWN_LIST, "label": ui(lang, "own_list")},
+                                       {"value": NO_LIST, "label": ui(lang, "no_list")}]
     default = current or (options[0]["value"] if options else OWN_LIST)
     return vol.Schema({
         vol.Required(CONF_SHOPPING_LIST, default=default): sel.SelectSelector(

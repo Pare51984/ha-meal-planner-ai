@@ -21,7 +21,7 @@ async def test_external_list_and_rules(hass: HomeAssistant, tmp_path):
 
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     values = [o["value"] for o in result["data_schema"].schema["shopping_list"].config["options"]]
-    assert values == ["todo.zuhause", "own"]
+    assert values == ["todo.zuhause", "own", "none"]
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"shopping_list": "todo.zuhause"})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"devices": ["stove_oven"]})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"ai_task": "none"})

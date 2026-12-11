@@ -541,6 +541,8 @@ class EssensplanerCard extends HTMLElement {
     // läuft gerade eine KI-Suche? (vom Sensor, also auch nach Neuladen und auf anderen Geräten richtig)
     const serverBusy = !!(prop.busy || week.busy);
     const trips = prop.trips || week.trips || [];
+    // Einstellung „keine Einkaufsliste“: Knöpfe rund um die Liste ausblenden
+    const hasList = (prop.shopping_list ?? week.shopping_list) !== false;
     const tripName = (k) => (trips.find((t) => t.key === k) || {}).name || k;
     const sched = prop.schedule || week.schedule || null;
     const dayAt = (wd, time) => (wd == null ? "" : `${t("days")[(+wd + 1) % 7]} ${time || ""}`.trim());
@@ -562,7 +564,7 @@ class EssensplanerCard extends HTMLElement {
     };
     const link = (d) => safeUrl(d.url) ? `<a class="lnk" href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">${t("recipe")}</a>` : "";
     const ready = (d) => {
-      if (d.own_recipe) return "";
+      if (d.own_recipe || !hasList) return "";
       const part = (d.skip_items || []).length;
       const list = this._items && this._items.id === d.id
         ? `<div class="items">${this._items.loading ? `<span class="hint">${t("loading")}</span>` : this._items.items.length
@@ -623,7 +625,7 @@ class EssensplanerCard extends HTMLElement {
     // Früher einkaufen: Einkäufe mit festem Termin, die noch nicht auf der Liste sind, sofort freigeben
     const waiting = trips.filter((x) => [[prop, props], [week, plan]].some(([b, ds]) =>
       (b.released || {})[x.key] === false && ds.some((d) => d.choice === x.key && !d.ingredients_ready && !d.own_recipe)));
-    const shopRow = waiting.length
+    const shopRow = waiting.length && hasList
       ? `<div class="darow shop">${waiting.map((x) => `<button class="small ${this._shopSure === x.key ? "on" : ""}" data-act="shopnow" data-trip="${esc(x.key)}">🛒 ${esc(this._shopSure === x.key ? t("shop_sure", { trip: x.name }) : t("shop_now", { trip: x.name }))}</button>`).join("")}<span class="hint">${esc(t("shop_hint"))}</span></div>`
       : "";
     // Essenswünsche: während der Auswahl direkt unter den Vorschlägen, damit man einen Wunsch eintragen
